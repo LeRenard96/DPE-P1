@@ -54,3 +54,32 @@ SELECT * FROM clients;
 SELECT * FROM commandes;
 
 
+-- ==============================================================
+-- PARTIE 2 : Utilisation de SELECT filtré avec Where + Order By
+-- ==============================================================
+
+-- On va filtrer et afficher les commandes dont le montant est supérieur ou égal à 2500.
+
+SELECT *
+FROM commandes
+WHERE montant >= 2000
+ORDER BY montant DESC;
+
+-- ============================================================== 
+-- PARTIE 3 : JOIN entre deux tables
+-- ==============================================================
+
+-- Vu que dans la table commande, il y a seulement les id des clients, on va associer chaque commande au nom du client correspondant.
+
+SELECT
+commandes.id AS id_commande,
+clients.id AS id_client,
+clients.nom AS nom_client,
+clients.zone,
+commandes.produit,
+commandes.categorie,
+commandes.montant
+FROM commandes
+INNER JOIN clients
+ON commandes.client_id=clients.id
+ORDER BY commandes.id;
