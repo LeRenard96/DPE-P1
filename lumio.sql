@@ -102,3 +102,46 @@ ON commandes.client_id=clients.id
 GROUP BY clients.id, clients.nom
 HAVING SUM(commandes.montant)>4000
 ORDER BY montant_total DESC;
+
+-- ===============================================================================
+-- PARTIE 5 : CTE (WITH) AVEC DEUX ETAPES
+-- ==============================================================================
+
+WITH total_client AS (
+SELECT
+client_id,
+SUM(montant) AS montant_total
+FROM commandes
+GROUP BY client_id
+),
+
+gros_client AS (
+SELECT
+clients.id AS Id_Client,
+clients.nom AS Nom_Client,
+total_client.montant_total
+FROM total_client
+INNER JOIN clients
+ON total_client.client_id=clients.id
+WHERE total_client.montant_total > 5000)
+
+SELECT *
+FROM gros_client
+ORDER BY montant_total DESC;
+
+-- =====================================================================================
+-- WINDOW FUNCTION (RAW): On va attribuer un rang à chaque ligne des commandes
+-- ====================================================================================
+
+SELECT 
+clients.nom AS Nom_Client,
+commandes.id AS ID_Commande,
+commandes.produit,
+commandes.montant,
+RANK() OVER (
+ORDER BY commandes.montant DESC) AS Classement
+FROM commandes
+INNER JOIN clients
+ON commandes.client_id=clients.id
+;
+
