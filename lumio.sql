@@ -83,3 +83,22 @@ FROM commandes
 INNER JOIN clients
 ON commandes.client_id=clients.id
 ORDER BY commandes.id;
+
+-- ============================================================== 
+-- PARTIE 4 : Un GROUP BY avec agrégations (SUM,AVG) et un HAVING
+-- ==============================================================
+
+-- Ici, on fait un group by pour regrouper les commandes par client tout en calculant le montant total achété par client avec SUM et le montant    
+-- moyen de chaque clients, on mets en ordre du plus grand achat tout un mettant un flitre de groupe qui est HAVING de tous les achats totaux > 4000
+
+SELECT
+clients.id AS id_client,
+clients.nom AS nom_client,
+SUM(commandes.montant) AS montant_total,
+AVG(commandes.montant) AS montant_moyen,
+FROM commandes
+INNER JOIN clients
+ON commandes.client_id=clients.id
+GROUP BY clients.id, clients.nom
+HAVING SUM(commandes.montant)>4000
+ORDER BY montant_total DESC;
